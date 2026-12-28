@@ -1,0 +1,19 @@
+{
+  "events": {
+    "apify-actor-start": {
+      "eventTitle": "Actor start",
+      "eventDescription": "Flat startup fee per run.",
+      "eventPriceUsd": 0.001
+    },
+    "transcript-extracted": {
+      "eventTitle": "Transcript extracted",
+      "eventDescription": "Charged per successfully extracted YouTube transcript ($3.00 / 1,000 transcripts). Zero charge when captions are unavailable or requests fail.",
+      "eventPriceUsd": 0.003
+    },
+    "video-fetched": {
+      "eventTitle": "Video metadata fetched",
+      "eventDescription": "Charged per successfully retrieved public video metadata record or discovery item ($3.00 / 1,000 videos). Zero charge on errors.",
+      "eventPriceUsd": 0.003
+    }
+  }
+}

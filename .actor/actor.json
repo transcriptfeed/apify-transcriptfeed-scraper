@@ -1,0 +1,21 @@
+{
+  "actorSpecification": 1,
+  "name": "youtube-transcript-api-scraper",
+  "title": "YouTube Transcript API Scraper — Captions, RAG Chunks & Metadata",
+  "description": "YouTube Transcript API Actor returning timestamped captions in JSON, Markdown, SRT, or plain text with language fallbacks, noise stripping, chapter-aware RAG chunks, video metadata, channel uploads, playlists, and search. Independent service unaffiliated with Google LLC or YouTube.",
+  "version": "1.0",
+  "meta": {
+    "templateId": "js-start"
+  },
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "dockerfile": "../Dockerfile",
+  "readme": "../README.md",
+  "usesStandbyMode": false,
+  "environmentVariables": {
+    "NODE_ENV": "production"
+  }
+}

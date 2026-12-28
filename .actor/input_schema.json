@@ -1,0 +1,158 @@
+{
+  "title": "YouTube Transcript API Scraper Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "mode": {
+      "title": "Mode",
+      "type": "string",
+      "description": "Select whether to extract transcripts, fetch video metadata, list channel uploads, expand a playlist, or run a keyword search.",
+      "enum": ["transcript", "video", "channel_latest", "channel_videos", "playlist", "search"],
+      "default": "transcript",
+      "editor": "select"
+    },
+    "videos": {
+      "title": "YouTube Video IDs or URLs",
+      "type": "array",
+      "description": "List of 11-character YouTube video IDs or canonical YouTube URLs (used in transcript and video modes).",
+      "editor": "stringList",
+      "default": ["M7lc1UVf-VE"],
+      "maxItems": 200
+    },
+    "channel": {
+      "title": "YouTube Channel",
+      "type": "string",
+      "description": "Channel ID (UC...), @handle, or YouTube channel URL (used in channel_latest and channel_videos modes).",
+      "editor": "textfield"
+    },
+    "playlist": {
+      "title": "YouTube Playlist",
+      "type": "string",
+      "description": "YouTube playlist ID or URL containing a list parameter (used in playlist mode).",
+      "editor": "textfield"
+    },
+    "query": {
+      "title": "Search Query",
+      "type": "string",
+      "description": "Keyword or phrase to search public YouTube videos (used in search mode).",
+      "editor": "textfield"
+    },
+    "lang": {
+      "title": "Caption Language Priority",
+      "type": "string",
+      "description": "BCP-47 language code, \"auto\", or comma-separated fallback list up to 5 entries (e.g. en,auto or es,en).",
+      "default": "en,auto",
+      "editor": "textfield"
+    },
+    "format": {
+      "title": "Transcript Format",
+      "type": "string",
+      "description": "Returned transcript payload format.",
+      "enum": ["json", "markdown", "srt", "text"],
+      "default": "json",
+      "editor": "select"
+    },
+    "stripNoise": {
+      "title": "Strip Non-Speech Cues",
+      "type": "boolean",
+      "description": "Remove bracketed cues such as [Music] and [Applause] before formatting or chunking.",
+      "default": false
+    },
+    "includeTimestamps": {
+      "title": "Include Timestamps",
+      "type": "boolean",
+      "description": "Include timestamps when format is text (default false) or markdown (default true). Leave unset for json and srt.",
+      "nullable": true
+    },
+    "chunkTokens": {
+      "title": "RAG Chunk Target Tokens",
+      "type": "integer",
+      "description": "Optional target approximate tokens per chapter-aware RAG chunk (64 to 4096; json format only).",
+      "minimum": 64,
+      "maximum": 4096,
+      "nullable": true
+    },
+    "overlapTokens": {
+      "title": "RAG Chunk Overlap Tokens",
+      "type": "integer",
+      "description": "Approximate token overlap between consecutive RAG chunks (0 to 512; requires chunkTokens).",
+      "minimum": 0,
+      "maximum": 512,
+      "nullable": true
+    },
+    "includeSegments": {
+      "title": "Include Raw Cue Segments",
+      "type": "boolean",
+      "description": "Include raw cue segments in json output. Set false only with format=json and chunkTokens.",
+      "default": true
+    },
+    "channelTab": {
+      "title": "Channel Tab",
+      "type": "string",
+      "enum": ["videos", "shorts", "streams"],
+      "default": "videos",
+      "editor": "select"
+    },
+    "channelSort": {
+      "title": "Channel Sort",
+      "type": "string",
+      "enum": ["latest", "popular", "oldest"],
+      "default": "latest",
+      "editor": "select"
+    },
+    "searchSort": {
+      "title": "Search Sort",
+      "type": "string",
+      "enum": ["relevance", "views"],
+      "default": "relevance",
+      "editor": "select"
+    },
+    "searchType": {
+      "title": "Search Type",
+      "type": "string",
+      "enum": ["video", "shorts"],
+      "default": "video",
+      "editor": "select"
+    },
+    "uploadDate": {
+      "title": "Search Upload Date",
+      "type": "string",
+      "enum": ["hour", "today", "week", "month", "year"],
+      "nullable": true,
+      "editor": "select"
+    },
+    "duration": {
+      "title": "Search Duration",
+      "type": "string",
+      "enum": ["short", "medium", "long"],
+      "nullable": true,
+      "editor": "select"
+    },
+    "includeShorts": {
+      "title": "Include Shorts (channel_latest)",
+      "type": "boolean",
+      "default": true
+    },
+    "extractTranscripts": {
+      "title": "Also Extract Transcripts (Discovery Modes)",
+      "type": "boolean",
+      "description": "When enabled in channel_latest, channel_videos, playlist, or search mode, fetch the caption transcript for each discovered video.",
+      "default": false
+    },
+    "maxItems": {
+      "title": "Max Items",
+      "type": "integer",
+      "description": "Maximum videos to retrieve in discovery modes (1 to 100).",
+      "minimum": 1,
+      "maximum": 100,
+      "default": 20
+    },
+    "fresh": {
+      "title": "Bypass Cache",
+      "type": "boolean",
+      "description": "Request live extraction and skip cached snapshots.",
+      "default": false
+    }
+  },
+  "required": ["mode"]
+}

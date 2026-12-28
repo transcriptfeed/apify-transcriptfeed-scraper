@@ -1,0 +1,26 @@
+{
+  "actorSpecification": 1,
+  "fields": {},
+  "views": {
+    "overview": {
+      "title": "Overview",
+      "transformation": {
+        "fields": ["mode", "status", "video_id", "title", "channel", "language", "transcript_source", "duration_seconds", "error_code"]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "mode": { "label": "Mode", "format": "text" },
+          "status": { "label": "Status", "format": "text" },
+          "video_id": { "label": "Video ID", "format": "text" },
+          "title": { "label": "Title", "format": "text" },
+          "channel": { "label": "Channel", "format": "text" },
+          "language": { "label": "Language", "format": "text" },
+          "transcript_source": { "label": "Source", "format": "text" },
+          "duration_seconds": { "label": "Duration (s)", "format": "number" },
+          "error_code": { "label": "Error", "format": "text" }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "YouTube Transcript API Scraper Output",
+  "properties": {
+    "results": {
+      "type": "string",
+      "title": "Extracted Results",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    }
+  }
+}

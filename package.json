@@ -1,0 +1,17 @@
+{
+  "name": "apify-transcriptfeed-scraper",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "YouTube Transcript API Apify Actor backed by TranscriptFeed REST endpoints (captions, RAG chunks, video metadata, channel uploads, playlists, and search).",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node src/main.js",
+    "test": "node --test src/main.test.js"
+  },
+  "dependencies": {
+    "apify": "^3.4.2"
+  }
+}
