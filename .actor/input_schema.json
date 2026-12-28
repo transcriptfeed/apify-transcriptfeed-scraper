@@ -89,6 +89,7 @@
     "channelTab": {
       "title": "Channel Tab",
       "type": "string",
+      "description": "Channel upload tab to list when mode is channel_videos (videos, shorts, or streams).",
       "enum": ["videos", "shorts", "streams"],
       "default": "videos",
       "editor": "select"
@@ -96,6 +97,7 @@
     "channelSort": {
       "title": "Channel Sort",
       "type": "string",
+      "description": "Sort order for uploads when mode is channel_videos (latest, popular, or oldest).",
       "enum": ["latest", "popular", "oldest"],
       "default": "latest",
       "editor": "select"
@@ -103,6 +105,7 @@
     "searchSort": {
       "title": "Search Sort",
       "type": "string",
+      "description": "Sort order for search results when mode is search (relevance or views).",
       "enum": ["relevance", "views"],
       "default": "relevance",
       "editor": "select"
@@ -110,6 +113,7 @@
     "searchType": {
       "title": "Search Type",
       "type": "string",
+      "description": "Filter search results by content format (video or shorts).",
       "enum": ["video", "shorts"],
       "default": "video",
       "editor": "select"
@@ -117,6 +121,7 @@
     "uploadDate": {
       "title": "Search Upload Date",
       "type": "string",
+      "description": "Optional upload recency filter for search mode (hour, today, week, month, or year).",
       "enum": ["hour", "today", "week", "month", "year"],
       "nullable": true,
       "editor": "select"
@@ -124,6 +129,7 @@
     "duration": {
       "title": "Search Duration",
       "type": "string",
+      "description": "Optional duration filter for search mode: short (<3m), medium (3-20m), or long (>20m).",
       "enum": ["short", "medium", "long"],
       "nullable": true,
       "editor": "select"
@@ -131,6 +137,7 @@
     "includeShorts": {
       "title": "Include Shorts (channel_latest)",
       "type": "boolean",
+      "description": "Include YouTube Shorts entries when mode is channel_latest.",
       "default": true
     },
     "extractTranscripts": {
